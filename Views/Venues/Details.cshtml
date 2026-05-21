@@ -1,0 +1,41 @@
+﻿@model CLDV6211POE.Models.Venue
+@{
+    ViewData["Title"] = "Venue Details";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" class="card-img-top"
+                         alt="@Model.Name" style="height:300px; object-fit:cover;" />
+                }
+                <div class="card-body">
+                    <h3 class="card-title">@Model.Name</h3>
+                    <p><strong>Location:</strong> @Model.Location</p>
+                    <p><strong>Capacity:</strong> @Model.Capacity</p>
+
+                    @if (Model.Events != null && Model.Events.Any())
+                    {
+                        <h5 class="mt-3">Events at this venue:</h5>
+                        <ul class="list-group">
+                            @foreach (var ev in Model.Events)
+                            {
+                                <li class="list-group-item">
+                                    @ev.Name — @ev.EventDate.ToShortDateString()
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.VenueId"
+                       class="btn btn-warning">Edit</a>
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

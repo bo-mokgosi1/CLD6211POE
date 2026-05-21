@@ -1,0 +1,40 @@
+﻿@model CLDV6211POE.Models.Event
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4>Delete Event</h4>
+                </div>
+                <div class="card-body">
+                    <p class="alert alert-warning">
+                        Are you sure you want to delete
+                        <strong>@Model.Name</strong>?
+                        This cannot be undone.
+                    </p>
+                    <p>
+                        <strong>Date:</strong>
+                        @Model.EventDate.ToShortDateString()
+                    </p>
+                    <p><strong>Venue:</strong> @Model.Venue?.Name</p>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="EventId" />
+                        <div class="d-flex gap-2">
+                            <button type="submit"
+                                    class="btn btn-danger">
+                                Yes, Delete
+                            </button>
+                            <a asp-action="Index"
+                               class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
